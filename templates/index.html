@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Optimized Encryption Engine</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #e0e0e0;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    h1 {
+      font-size: 2.5em;
+      background: linear-gradient(135deg, #d4af37 0%, #f4e5a1 50%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: #b0b0b0;
+      font-size: 1.1em;
+      letter-spacing: 1px;
+    }
+
+    .card {
+      background: linear-gradient(135deg, #2a2a2a 0%, #363636 100%);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(212, 175, 55, 0.2);
+    }
+
+    h2 {
+      color: #d4af37;
+      font-size: 1.8em;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      color: #c9c9c9;
+      font-weight: 500;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+      letter-spacing: 0.5px;
+    }
+
+    textarea, input[type="number"] {
+      width: 100%;
+      padding: 14px;
+      background: #1a1a1a;
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      border-radius: 8px;
+      color: #e0e0e0;
+      font-size: 14px;
+      font-family: 'Courier New', monospace;
+      margin-bottom: 16px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    textarea:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #d4af37 0%, #c9a335 100%);
+      color: #1a1a1a;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #f4e5a1 0%, #d4af37 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .result {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      margin-top: 20px;
+    }
+
+    .result p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    .result strong {
+      color: #d4af37;
+      font-weight: 600;
+    }
+
+    .result span {
+      color: #b0b0b0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      word-break: break-all;
+    }
+
+    pre {
+      background: #0f0f0f;
+      padding: 16px;
+      border-radius: 6px;
+      overflow-x: auto;
+      color: #e0e0e0;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .benchmark-controls {
+      display: flex;
+      gap: 20px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .benchmark-controls > div {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+
+      .input-group {
+        grid-template-columns: 1fr;
+      }
+
+      .benchmark-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔐 ENCRYPTION ENGINE</h1>
+      <p class="subtitle">Advanced Security & Performance Testing Suite</p>
+    </header>
+
+    <div class="card">
+      <h2>🔒 Encrypt Data</h2>
+      <label>Plaintext Message</label>
+      <textarea id="plaintext" placeholder="Enter your message to encrypt..."></textarea>
+      <button onclick="encrypt()">🔐 Encrypt Message</button>
+      <div class="result">
+        <p><strong>Nonce (Base64):</strong><br><span id="nonceOut">Waiting for encryption...</span></p>
+        <p><strong>Ciphertext (Base64):</strong><br><span id="cipherOut">Waiting for encryption...</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔓 Decrypt Data</h2>
+      <label>Nonce (Base64)</label>
+      <textarea id="nonceIn" placeholder="Paste nonce here..."></textarea>
+      <label>Ciphertext (Base64)</label>
+      <textarea id="cipherIn" placeholder="Paste ciphertext here..."></textarea>
+      <button onclick="decrypt()">🔓 Decrypt Message</button>
+      <div class="result">
+        <p><strong>Decrypted Plaintext:</strong><br><span id="plainOut">Waiting for decryption...</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚡ Performance Benchmark</h2>
+      <div class="benchmark-controls">
+        <div>
+          <label>Number of Operations</label>
+          <input type="number" id="benchOps" value="500" min="1" max="10000" />
+        </div>
+        <div>
+          <label>Worker Threads</label>
+          <input type="number" id="benchWorkers" value="4" min="1" max="16" />
+        </div>
+        <div>
+          <button onclick="benchmark()">⚡ Run Benchmark</button>
+        </div>
+      </div>
+      <div class="result">
+        <pre id="benchOut">Benchmark results will appear here...</pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function encrypt() {
+      const plaintext = document.getElementById('plaintext').value;
+
+      if (!plaintext) {
+        document.getElementById('nonceOut').innerText = 'Please enter plaintext to encrypt';
+        document.getElementById('cipherOut').innerText = '';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/encrypt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plaintext })
+        });
+
+        const data = await res.json();
+        document.getElementById('nonceOut').innerText = data.nonce || 'Error occurred';
+        document.getElementById('cipherOut').innerText = data.ciphertext || 'Error occurred';
+
+        document.getElementById('nonceIn').value = data.nonce || '';
+        document.getElementById('cipherIn').value = data.ciphertext || '';
+      } catch (error) {
+        document.getElementById('nonceOut').innerText = 'Connection error';
+        document.getElementById('cipherOut').innerText = error.message;
+      }
+    }
+
+    async function decrypt() {
+      const nonce = document.getElementById('nonceIn').value;
+      const ciphertext = document.getElementById('cipherIn').value;
+
+      if (!nonce || !ciphertext) {
+        document.getElementById('plainOut').innerText = 'Please provide both nonce and ciphertext';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/decrypt', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nonce, ciphertext })
+        });
+
+        const data = await res.json();
+        document.getElementById('plainOut').innerText = data.plaintext || data.error || 'Decryption failed';
+      } catch (error) {
+        document.getElementById('plainOut').innerText = 'Connection error: ' + error.message;
+      }
+    }
+
+    async function benchmark() {
+      const operations = parseInt(document.getElementById('benchOps').value) || 500;
+      const workers = parseInt(document.getElementById('benchWorkers').value) || 4;
+
+      document.getElementById('benchOut').innerText = 'Running benchmark...';
+
+      try {
+        const res = await fetch('/api/benchmark', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ operations, workers })
+        });
+
+        const data = await res.json();
+        document.getElementById('benchOut').innerText = JSON.stringify(data, null, 2);
+      } catch (error) {
+        document.getElementById('benchOut').innerText = 'Benchmark error: ' + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
